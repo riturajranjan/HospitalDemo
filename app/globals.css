@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CENAMETIC HOSPITAL — Design System
+   Palette: deep midnight navy (#0A1128), clinical white,
+   luminous medical-teal (#14E0C6) with soft cyan glow.
+   ============================================ */
+
+@layer base {
+  :root {
+    /* Brand palette */
+    --navy-950: #060a18;
+    --navy-900: #0a1128;
+    --navy-800: #0f1834;
+    --navy-700: #16204a;
+    --navy-600: #1e2a5e;
+    --navy-500: #2a3878;
+    --navy-400: #3d4f96;
+
+    --teal-400: #2bf0d8;
+    --teal-500: #14e0c6;
+    --teal-600: #0fb89a;
+    --teal-700: #0a8f78;
+
+    --cyan-glow: #5eead4;
+    --white: #f8fafc;
+    --off-white: #e2e8f0;
+
+    /* shadcn tokens — mapped to brand */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 44% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 44% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 174 87% 48%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 222 38% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 30% 16%;
+    --muted-foreground: 213 25% 65%;
+    --accent: 174 87% 48%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 174 87% 48%;
+    --radius: 0.75rem;
+
+    --chart-1: 174 87% 48%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 43 74% 66%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--navy-900);
+    overflow-x: hidden;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--navy-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--navy-600);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--teal-700);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(20, 224, 198, 0.3);
+    color: var(--white);
+  }
+
+  /* Focus states for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--teal-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--teal-500);
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+
+@layer components {
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .text-hero {
+    font-size: clamp(2.75rem, 7vw, 7.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .text-section-title {
+    font-size: clamp(2rem, 4.5vw, 3.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .text-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+}
+
+/* ============================================
+   Glassmorphism
+   ============================================ */
+
+@layer components {
+  .glass {
+    background: rgba(15, 24, 52, 0.45);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 8px 32px rgba(6, 10, 24, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-strong {
+    background: rgba(10, 17, 40, 0.7);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 12px 48px rgba(6, 10, 24, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .glass-card {
+    background: rgba(15, 24, 52, 0.5);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 4px 24px rgba(6, 10, 24, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(20, 224, 198, 0.25);
+    box-shadow:
+      0 8px 40px rgba(6, 10, 24, 0.5),
+      0 0 24px rgba(20, 224, 198, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* ============================================
+   Gradient mesh backgrounds
+   ============================================ */
+
+@layer components {
+  .mesh-bg {
+    background-color: var(--navy-900);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(20, 224, 198, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(42, 56, 120, 0.15), transparent 50%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(20, 224, 198, 0.05), transparent 60%);
+  }
+
+  .mesh-bg-2 {
+    background-color: var(--navy-950);
+    background-image:
+      radial-gradient(ellipse 60% 40% at 70% 30%, rgba(20, 224, 198, 0.06), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 20% 70%, rgba(42, 56, 120, 0.12), transparent 50%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #f8fafc 0%, #5eead4 50%, #14e0c6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-teal {
+    background: linear-gradient(135deg, #14e0c6 0%, #2bf0d8 50%, #5eead4 100%);
+  }
+}
+
+/* ============================================
+   Noise / grain overlay
+   ============================================ */
+
+@layer components {
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ============================================
+   Custom cursor
+   ============================================ */
+
+@layer components {
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--teal-500);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+    will-change: transform;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(20, 224, 198, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    will-change: transform;
+  }
+
+  .cursor-hover .cursor-dot {
+    width: 0;
+    height: 0;
+  }
+
+  .cursor-hover .cursor-ring {
+    width: 56px;
+    height: 56px;
+    border-color: rgba(20, 224, 198, 0.8);
+    background: rgba(20, 224, 198, 0.05);
+  }
+}
+
+/* ============================================
+   Magnetic button
+   ============================================ */
+
+@layer components {
+  .magnetic-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .animated-border {
+    position: relative;
+    background: rgba(20, 224, 198, 0.08);
+  }
+
+  .animated-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(130deg, rgba(20, 224, 198, 0.6), rgba(94, 234, 212, 0.2), rgba(20, 224, 198, 0.6));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    background-size: 200% 200%;
+    animation: borderShift 4s ease infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes borderShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============================================
+   Section reveal animation classes
+   ============================================ */
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(8px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform, filter;
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ============================================
+   ECG line animation
+   ============================================ */
+
+@keyframes ecgDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ecgPulse {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px rgba(20, 224, 198, 0.6)); }
+  50% { opacity: 0.8; filter: drop-shadow(0 0 12px rgba(20, 224, 198, 0.9)); }
+}
+
+/* ============================================
+   Floating animation
+   ============================================ */
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: floatY 6s ease-in-out infinite;
+}
+
+/* ============================================
+   Shimmer for gradient text
+   ============================================ */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #e2e8f0 25%, #5eead4 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
