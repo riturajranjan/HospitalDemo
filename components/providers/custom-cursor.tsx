@@ -2,11 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-/**
- * Custom cursor: a small dot + trailing ring.
- * Scales over interactive elements (a, button, [data-cursor]).
- * Hidden on touch devices and when prefers-reduced-motion.
- */
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
