@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* MIREVAEL demo brand — botanical cinematic healthcare palette */
+    --bg-primary: #123f35;
+    --bg-secondary: #1a5145;
+    --bg-tertiary: #184a3f;
+    --forest-950: #0b332b;
+    --forest-900: #103f35;
+    --forest-800: #185044;
+    --forest-700: #286558;
+    --sage-700: #315c50;
+    --sage-500: #829d91;
+    --mineral-sage: #a9bdb4;
+    --eucalyptus-mist: #b8c9c1;
+    --muted-seafoam: #c4d3cc;
+    --stone-sage: #94aaa0;
+    --warm-mineral: #d0d6cf;
+    --lightest-surface: #d9dfd9;
+    --mineral-specialities: #b5c6be;
+    --mineral-wellness: #a9bdb4;
+    --mineral-editorial: #9fb2a9;
+    --mineral-location: #b8c8c0;
+    --text-on-light: #103f35;
+    --text-on-dark: #f2f1eb;
+    --glass-light: rgba(218, 228, 222, 0.52);
+    --glass-dark: rgba(245, 247, 243, 0.08);
+    --surface-dark: rgba(255, 255, 255, 0.05);
+    --surface-light: #f2f1eb;
+
+    --pearl: #123f35;
+    --ivory: #f2f1eb;
+    --botanical: #123f35;
+    --sage: #73988a;
+    --eucalyptus: #afcfc1;
+    --champagne: #c7c3a8;
+    --peach: #c98476;
+    --lavender: #afcfc1;
+    --charcoal: #173b33;
+    --muted: #a6b4ae;
+
+    --text-primary: #f2f1eb;
+    --text-secondary: #a6b4ae;
+    --text-dark: #173b33;
+    --border-soft: rgba(175, 207, 193, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    --background: #123f35;
+    --foreground: #f2f1eb;
+    --card: #f2f1eb;
+    --card-foreground: #173b33;
+    --primary: #123f35;
+    --primary-foreground: #f2f1eb;
+    --secondary: #73988a;
+    --secondary-foreground: #f2f1eb;
+    --accent: #afcfc1;
+    --accent-foreground: #123f35;
+    --border: rgba(175, 207, 193, 0.18);
+    --input: rgba(175, 207, 193, 0.18);
+    --ring: #afcfc1;
+
+    --radius: 1.25rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    background: var(--eucalyptus);
+    color: var(--botanical);
+  }
+}
+
+@layer components {
+  /* ===== Neumorphism ===== */
+  .neu-raised {
+    background: linear-gradient(145deg, #f7f6f0, #e7e6df);
+    box-shadow:
+      8px 8px 18px rgba(18, 63, 53, 0.14),
+      -8px -8px 18px rgba(255, 255, 255, 0.8);
+  }
+  .neu-raised-sm {
+    background: linear-gradient(145deg, #f7f6f0, #e7e6df);
+    box-shadow:
+      5px 5px 12px rgba(18, 63, 53, 0.12),
+      -5px -5px 12px rgba(255, 255, 255, 0.75);
+  }
+  .neu-pressed {
+    background: linear-gradient(145deg, #e7e6df, #f7f6f0);
+    box-shadow:
+      inset 5px 5px 10px rgba(18, 63, 53, 0.14),
+      inset -5px -5px 10px rgba(255, 255, 255, 0.72);
+  }
+  .neu-pressed-sm {
+    background: linear-gradient(145deg, #e7e6df, #f7f6f0);
+    box-shadow:
+      inset 3px 3px 6px rgba(18, 63, 53, 0.12),
+      inset -3px -3px 6px rgba(255, 255, 255, 0.68);
+  }
+  .neu-flat {
+    background: var(--ivory);
+    box-shadow:
+      4px 4px 10px rgba(23, 38, 34, 0.06),
+      -4px -4px 10px rgba(255, 255, 255, 0.7);
+  }
+  .neu-dark-raised {
+    background: linear-gradient(145deg, #16463b, #0f352d);
+    box-shadow:
+      10px 10px 26px rgba(5, 26, 22, 0.35),
+      -8px -8px 22px rgba(70, 120, 104, 0.18);
+  }
+  .neu-dark-pressed {
+    background: linear-gradient(145deg, #10372f, #184c40);
+    box-shadow:
+      inset 6px 6px 14px rgba(5, 26, 22, 0.35),
+      inset -5px -5px 12px rgba(86, 135, 117, 0.12);
+  }
+
+  /* ===== Glassmorphism (frosted medical acrylic) ===== */
+  .glass {
+    background: rgba(245, 247, 243, 0.08);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(175, 207, 193, 0.18);
+    box-shadow:
+      0 12px 34px rgba(5, 26, 22, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .glass-dark {
+    background: rgba(24, 60, 52, 0.45);
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ===== Care Pebble — signature organic shape ===== */
+  .care-pebble {
+    border-radius: 42% 58% 56% 44% / 50% 44% 56% 50%;
+  }
+  .care-pebble-2 {
+    border-radius: 58% 42% 44% 56% / 44% 56% 44% 56%;
+  }
+  .care-pebble-3 {
+    border-radius: 50% 50% 62% 38% / 40% 52% 48% 60%;
+  }
+
+  /* ===== Botanical bloom blobs ===== */
+  .botanical-bloom {
+    filter: blur(60px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+
+  /* ===== Grain texture ===== */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  .botanical-light-grain {
+    position: relative;
+  }
+  .botanical-light-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  /* ===== Soft arch / pebble image masks ===== */
+  .mask-arch {
+    border-radius: 50% 50% 12% 12% / 32% 32% 8% 8%;
+  }
+  .mask-pebble {
+    border-radius: 42% 58% 56% 44% / 50% 44% 56% 50%;
+  }
+  .mask-organic {
+    border-radius: 30% 70% 70% 30% / 50% 40% 60% 50%;
+  }
+
+  /* ===== Custom cursor ===== */
+  .care-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(24, 60, 52, 0.35);
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.25s ease, border-color 0.25s ease;
+    mix-blend-mode: multiply;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--botanical);
+    font-weight: 600;
+  }
+
+  /* ===== Text balance ===== */
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+  .font-sans {
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbar for horizontal selectors */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Touch devices: disable custom cursor & parallax */
+@media (hover: none) and (pointer: coarse) {
+  .care-cursor {
+    display: none !important;
+  }
+}
