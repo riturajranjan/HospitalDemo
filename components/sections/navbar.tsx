@@ -48,7 +48,7 @@ export function Navbar() {
           className={cn(
             'mx-auto flex items-center justify-between px-4 md:px-8 transition-all duration-500',
             scrolled
-              ? 'glass-strong rounded-full mx-4 md:mx-auto md:max-w-6xl py-2.5 px-4 md:px-6'
+              ? 'glass-strong rounded-full mx-4 md:mx-auto md:max-w-7xl py-2.5 px-4 md:px-6'
               : 'bg-transparent py-2 max-w-7xl'
           )}
           aria-label="Primary navigation"
@@ -87,7 +87,7 @@ export function Navbar() {
           {/* Right side actions */}
           <div className="flex items-center gap-3">
             {/* Emergency pill */}
-            <a
+            {/* <a
               href={`tel:${EMERGENCY_NUMBER.replace(/\s/g, '')}`}
               className="hidden sm:flex items-center gap-2 rounded-full bg-red-500/10 border border-red-500/30 px-3.5 py-2 text-sm font-semibold text-red-400 transition-all hover:bg-red-500/20 hover:border-red-500/50 animate-pulse-glow"
               aria-label={`Emergency 24×7 — call ${EMERGENCY_NUMBER}`}
@@ -100,7 +100,7 @@ export function Navbar() {
               <span className="hidden md:inline text-red-300/80 font-normal">
                 {EMERGENCY_NUMBER}
               </span>
-            </a>
+            </a> */}
 
             {/* Book appointment CTA */}
             <a
