@@ -31,7 +31,6 @@ export function Header() {
               : "border border-eucalyptus/[0.18] bg-botanical/[0.78] py-3 px-4 shadow-[0_14px_34px_rgba(5,26,22,0.22)] backdrop-blur-xl sm:px-6 gap-4"
           }`}
         >
-          {/* Logo */}
           <a
             href="#"
             data-cursor=""
